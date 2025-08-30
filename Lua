@@ -1,0 +1,11 @@
+local Players = game:GetService("Players")
+
+Players.PlayerAdded:Connect(function(player)
+	local accountAge = player.AccountAge -- in days
+	
+	if accountAge < 5 then
+		-- Kick the player with a custom message
+		player:Kick("Alt detected! Please, refrain using alternative accounts. (Error Code: 267)")
+		print("Kicked alt account:", player.Name, "(Account age:", accountAge .. " days)")
+	end
+end)
